@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghost Kitchen Performance Dashboard | Team 5 MRP Portfolio</title>
+<meta name="description" content="Team 5 MRP project: a live KPI dashboard and direct-ordering app for a three-brand ghost kitchen. Saint Louis University IS 5960.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1e2761;--ink:#14183a;--cu:#b5651d;--cu2:#e2a064;--bg:#f6f3ee;--card:#fff;--line:#e2ddd3;--mut:#4b5073}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font:17px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3,h4{font-family:'Space Grotesk',system-ui,sans-serif;margin:0;line-height:1.15;color:var(--navy)}
+a{color:var(--navy)}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(246,243,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
+.brand{font-family:'Space Grotesk';font-weight:700;color:var(--navy);text-decoration:none;display:flex;gap:10px;align-items:center;white-space:nowrap}
+.brand i{width:26px;height:26px;border-radius:7px;background:var(--navy);display:inline-block;position:relative}
+.brand i:after{content:"";position:absolute;left:7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--cu)}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.links a{font-size:14.5px;font-weight:500;color:var(--mut);text-decoration:none;padding:6px 11px;border-radius:20px;white-space:nowrap}
+.links a:hover{background:#ebe6db}
+.links a.on{background:var(--navy);color:#fff}
+/* hero */
+.hero{background:var(--ink);color:#f6f3ee;padding:88px 0 72px}
+.eyebrow{font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--cu)}
+.hero .eyebrow{color:var(--cu2)}
+.hero h1{color:#fff;font-size:clamp(38px,6vw,68px);margin:14px 0 16px;max-width:900px}
+.hero p.lead{font-size:20px;color:#d5d8ec;max-width:700px;margin:0 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:30px;font-weight:600;text-decoration:none;font-size:16px;border:2px solid transparent}
+.btn.pri{background:var(--cu);color:#fff}
+.btn.pri:hover{background:#9c5416}
+.btn.sec{border-color:#6a70a6;color:#fff}
+.btn.sec:hover{background:#2a3375}
+.btn.dk{background:var(--navy);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:52px}
+.stat{border-top:2px solid var(--cu);padding-top:12px}
+.stat b{display:block;font-family:'Space Grotesk';font-size:34px;color:#fff}
+.stat span{font-size:14px;color:#c4c8e4}
+/* sections */
+section{padding:84px 0}
+section.alt{background:#efeadf}
+section.dk{background:var(--ink);color:#e8eaf6}
+section.dk h2,section.dk h3{color:#fff}
+section.dk .eyebrow{color:var(--cu2)}
+h2{font-size:clamp(30px,4vw,44px);margin:8px 0 14px}
+h3{font-size:22px;margin:0 0 8px}
+.sub{font-size:19px;color:var(--mut);max-width:760px;margin:0 0 36px}
+section.dk .sub{color:#c4c8e4}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card p{margin:6px 0 0;color:var(--mut);font-size:16px}
+section.dk .card{background:#1d2250;border-color:#323a78}
+section.dk .card p{color:#c4c8e4}
+.big{font-family:'Space Grotesk';font-weight:700;font-size:44px;color:var(--navy);line-height:1}
+.big.cu{color:var(--cu)}
+section.dk .big{color:#fff}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--cu);margin-bottom:6px}
+.fig{margin:0}
+.fig img{border-radius:14px;border:1px solid var(--line);background:#fff;cursor:zoom-in;width:100%}
+.fig figcaption{font-size:14.5px;color:var(--mut);margin-top:8px}
+section.dk .fig figcaption{color:#aab0d6}
+.split{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center}
+.split.rev{grid-template-columns:1fr 1.15fr}
+ul.clean{padding-left:20px;margin:10px 0}
+ul.clean li{margin:6px 0}
+.chk{list-style:none;padding:0;margin:12px 0}
+.chk li{padding-left:28px;position:relative;margin:9px 0}
+.chk li:before{content:"";position:absolute;left:0;top:8px;width:14px;height:14px;border-radius:50%;background:var(--cu)}
+/* bars */
+.bars{display:grid;gap:12px;margin-top:14px}
+.bar{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:12px;font-size:15px}
+.bar .t{height:20px;background:#e9e4d8;border-radius:10px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--navy);border-radius:10px;width:0;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.bar .t i.cu{background:var(--cu)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.reveal.in .bar .t i{width:var(--w)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+/* flow */
+.flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.node{flex:1;min-width:150px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center;font-size:15px}
+.node b{display:block;font-family:'Space Grotesk';color:var(--navy);font-size:17px;margin-bottom:2px}
+.node.hi{background:var(--navy);color:#dfe2f6;border-color:var(--navy)}.node.hi b{color:#fff}
+.arrow{align-self:center;color:var(--cu);font-weight:700;font-size:22px}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+th{background:var(--navy);color:#fff;text-align:left;padding:11px 14px;font-weight:600}
+td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tscroll{overflow-x:auto}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:10px}
+.tl div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14.5px;position:relative}
+.tl b{display:block;color:var(--cu);font-family:'Space Grotesk'}
+/* embed */
+.frame{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(20,24,58,.12)}
+.frame .bar2{background:#e9e4d8;padding:8px 14px;font-size:13px;color:var(--mut);display:flex;justify-content:space-between;gap:10px}
+.frame iframe{width:100%;height:640px;border:0;display:block;background:#fff}
+.ph{height:640px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:linear-gradient(135deg,#f6f3ee,#ebe6db);text-align:center;padding:24px}
+.person{display:flex;gap:14px;align-items:flex-start}
+.av{flex:0 0 46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;display:grid;place-items:center;font-family:'Space Grotesk'}
+.person h4{font-size:17px;margin:0}
+.person p{margin:2px 0 0;font-size:14.5px;color:var(--mut)}
+.pill{display:inline-block;background:#ebe6db;border-radius:20px;padding:3px 12px;font-size:13.5px;margin:3px 4px 0 0;color:var(--mut)}
+.note{font-size:14.5px;color:var(--mut);border-left:3px solid var(--cu);padding-left:14px;margin:18px 0}
+section.dk .note{color:#c4c8e4}
+.refs p{font-size:14.5px;padding-left:22px;text-indent:-22px;margin:8px 0;color:var(--mut)}
+footer{background:var(--ink);color:#aab0d6;padding:36px 0;font-size:14.5px}
+footer a{color:var(--cu2)}
+.dl{display:flex;justify-content:space-between;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--ink)}
+.dl:hover{border-color:var(--cu)}
+.dl span{font-size:13.5px;color:var(--mut)}
+#lb{position:fixed;inset:0;background:rgba(10,12,30,.92);display:none;z-index:50;align-items:center;justify-content:center;padding:28px;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:10px;background:#fff}
+@media(max-width:900px){.g3,.g4,.g2,.split,.split.rev{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.tl{grid-template-columns:repeat(2,1fr)}.bar{grid-template-columns:110px 1fr 56px}.links{display:none}nav .wrap{height:54px}.frame iframe,.ph{height:520px}section{padding:60px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.bar .t i{width:var(--w)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="brand" href="#home"><i></i>Ghost Kitchen · Team 5</a>
+<div class="links" id="links">
+<a href="#home">Home</a><a href="#problem">Problem</a><a href="#research">Research</a><a href="#data">Data</a><a href="#dashboard">Dashboard</a><a href="#solution">Solution</a><a href="#app">App</a><a href="#results">Results</a><a href="#ethics">Ethics</a><a href="#lessons">Lessons</a><a href="#appendix">Appendix</a>
+</div></div></nav>
+
+<header class="hero" id="home"><div class="wrap">
+<div class="eyebrow">IS 5960 Master’s Research Project · Saint Louis University</div>
+<h1>One ordering app. One live dashboard. Three brands, one kitchen.</h1>
+<p class="lead">A performance dashboard and direct-ordering prototype that shows a ghost-kitchen owner which brand earns money, where orders go wrong, and when the kitchen is overloaded.</p>
+<div class="btns"><a class="btn pri" href="#app">Try the app</a><a class="btn sec" href="https://hemavamsireddy02.github.io/ghost-kitchen-dashboard/" target="_blank" rel="noopener">Open live dashboard</a><a class="btn sec" href="downloads/Ghost_Kitchen_MRP_Case_Study_Team5.pdf" target="_blank">Read the case study (PDF)</a></div>
+<div class="stats">
+<div class="stat"><b>5,790</b><span>order lines analysed</span></div>
+<div class="stat"><b>2,130</b><span>orders, 42 days</span></div>
+<div class="stat"><b>51.0%</b><span>profit margin</span></div>
+<div class="stat"><b>5.7%</b><span>order error rate</span></div>
+<div class="stat"><b>14.8 min</b><span>average prep time</span></div>
+</div></div></header>
+
+<section id="summary"><div class="wrap">
+<div class="eyebrow">Executive summary</div>
+<h2>The problem, the product and the proof</h2>
+<div class="split">
+<div>
+<p>A ghost kitchen in St. Louis runs three delivery-only brands (Super Galactic burgers, Wing Theory wings and Bowl Barn rice bowls) from one shared kitchen. Orders arrive through three channels that never meet: Platform A (a CSV export), Platform B (a dashboard that cannot be exported) and a paper notebook for phone and text orders. The owner could not answer three basic questions: which brand earns money after commissions, why orders go wrong, and how busy the kitchen really is.</p>
+<p>We consolidated six weeks of operations into one cleaned dataset and built a live KPI dashboard, then proposed one direct-ordering app with a live merchant dashboard. The data show hidden gaps: Wing Theory earns 47.8% against 53.5% for Bowl Barn, Platform B orders have a 7.2% error rate, and prep time climbs from 14.7 to 18.6 minutes when five orders are open.</p>
+<p>A simulated Dataset 2 applying three documented process changes projects the error rate falling 34.9%, prep time falling 20.7% and margin rising 0.5 points. These are projections, not measured results.</p>
+</div>
+<div class="grid">
+<div class="card"><div class="tag">The team</div>
+<div class="grid" style="gap:14px;margin-top:8px">
+<div class="person"><div class="av">HR</div><div><h4>Hema Vamsinath Reddy Annapureddy</h4><p>IT architect and business analyst · problem, research, architecture, KPIs, integration</p></div></div>
+<div class="person"><div class="av">DK</div><div><h4>Datta Ganesh Kolli</h4><p>Data scientist · dashboard insights, app prototype, Dataset 2</p></div></div>
+<div class="person"><div class="av">ND</div><div><h4>Laxmi Nandan Varma Dandu</h4><p>Data analyst · Dataset 1, demo video</p></div></div>
+<div class="person"><div class="av">GP</div><div><h4>Ganesh Sandeep Palla</h4><p>Dashboard developer · dashboard builds</p></div></div>
+</div></div></div>
+</div></div></section>
+
+<section id="problem" class="alt"><div class="wrap reveal">
+<div class="eyebrow">Problem context and stakeholders</div>
+<h2>Three order sources, no single view</h2>
+<p class="sub">Ghost kitchens remove the dining room but put the restaurant at the mercy of third-party platforms that control customer data, pricing visibility and commission.</p>
+<div class="flow">
+<div class="node"><b>Platform A</b>CSV export · 25% commission</div>
+<div class="node"><b>Platform B</b>Dashboard only · 15% commission</div>
+<div class="node"><b>Notebook</b>Phone and text · 0% commission</div>
+<div class="arrow">→</div>
+<div class="node hi"><b>Owner</b>Reconciles by hand, decides by feel</div>
+</div>
+<div class="note"><b>Problem statement.</b> The owner cannot see, in one place and in near real time, which brand and channel are profitable, where order errors originate and when the kitchen is overloaded. Fragmented data hide a 21-point margin gap between channels (Platform A 44.6% vs. Notebook 69.2%).</div>
+<h3 style="margin-top:34px">Who is affected</h3>
+<div class="grid g4" style="margin-top:14px">
+<div class="card"><h3>Owner</h3><p>No consolidated view; reconciles two platform reports and a notebook.</p></div>
+<div class="card"><h3>Kitchen staff</h3><p>Three tablets and paper tickets at peak; no view of queue depth.</p></div>
+<div class="card"><h3>Customers</h3><p>121 of 2,130 orders had an error; Missing Item led at 31%.</p></div>
+<div class="card"><h3>Platforms</h3><p>Supply demand but control the data and take 15–25% of revenue.</p></div>
+</div></div></section>
+
+<section id="research"><div class="wrap reveal">
+<div class="eyebrow">Research and insights</div>
+<h2>The industry is moving toward direct ordering</h2>
+<p class="sub">Third-party delivery is essential but error-prone and expensive. External evidence shaped three design choices: an owned ordering channel, a kitchen display that shows queue depth, and live KPIs.</p>
+<div class="grid g3">
+<div class="card"><div class="big">85% vs 90%</div><p>Order accuracy for third-party versus first-party delivery (Intouch Insight, 2025). Our platform channels show the same pattern.</p></div>
+<div class="card"><div class="big">61%</div><p>of consumers prefer ordering directly from a restaurant; 90% of operators say third-party fees hurt (National Restaurant Association, 2025).</p></div>
+<div class="card"><div class="big">15–30%</div><p>DoorDash delivery commission by plan tier (DoorDash, n.d.), consistent with the 15% and 25% rates in our data.</p></div>
+<div class="card"><div class="big cu">~40%</div><p>shorter ticket times after Wingstop’s smart-kitchen system (Littman, 2025b).</p></div>
+<div class="card"><div class="big cu">58%</div><p>prefer a restaurant’s own app or website in an NCR Voyix survey (Littman, 2025a).</p></div>
+<div class="card"><div class="big cu">26%</div><p>average kitchen-waste reduction across 114 sites, about $7 saved per $1 invested (Champions 12.3, 2019).</p></div>
+</div>
+<div class="note">Our Notebook channel earns a 69.2% margin on zero commission, against 44.6% on Platform A, so even a modest move of orders to a direct channel is material. We did not use any industry statistic we could not verify.</div>
+</div></section>
+
+<section id="data" class="alt"><div class="wrap reveal">
+<div class="eyebrow">Data structure and design</div>
+<h2>One cleaned order-line table</h2>
+<p class="sub">28 columns, 5,790 order lines, 2,130 orders, 1 March to 11 April 2026, three brands, 24 menu items, three channels and three shifts.</p>
+<div class="split">
+<figure class="fig"><img src="assets/erd.jpg" alt="Logical entity relationship diagram" loading="lazy"><figcaption>Fig. 1. Logical ERD. The delivered dataset is one flat table; this model shows the entities it decomposes into.</figcaption></figure>
+<div>
+<h3>Rules we used</h3>
+<ul class="chk">
+<li><b>Revenue</b> = unit price × quantity</li>
+<li><b>Profit</b> = revenue − food cost × quantity − commission × revenue</li>
+<li><b>Margin</b> = total profit ÷ total revenue, never an average of row margins</li>
+<li><b>Commissions:</b> Platform A 25%, Platform B 15%, Notebook 0%</li>
+<li><b>Shifts:</b> Lunch 11:00–14:59, Dinner 15:00–20:59, Late Night 21:00–23:59</li>
+</ul></div></div>
+<h3 style="margin-top:38px">From three sources to one dataset</h3>
+<div class="flow" style="margin-top:14px">
+<div class="node"><b>1 · Standardize</b>Channel and brand labels, ISO dates</div><div class="arrow">→</div>
+<div class="node"><b>2 · Clean</b>Remove duplicates, derive hour, day, shift</div><div class="arrow">→</div>
+<div class="node"><b>3 · Flag</b>order_error and error_type; blanks stay blank</div><div class="arrow">→</div>
+<div class="node hi"><b>4 · Load</b>ghost_kitchen_clean.csv feeds the dashboard</div>
+</div>
+<div class="note">Notebook orders have no prep time or rating, so 22.9% of orders lack a prep time. Those cells stay empty instead of being filled with averages, and every KPI shows its sample size.</div>
+<h3 style="margin-top:34px">Synthetic Dataset 2: simulating the improvements</h3>
+<div class="tscroll" style="margin-top:12px"><table><tr><th>Rule</th><th>Parameter</th><th>Why</th></tr>
+<tr><td>Resample Dataset 1 orders</td><td>By weekday and shift, seed 5960; counts vary about 7%</td><td>Keeps demand patterns without copying</td></tr>
+<tr><td>Prep time</td><td>× 0.80 with about 8% noise</td><td>Pre-prep before peaks; cap on open orders</td></tr>
+<tr><td>Order errors</td><td>Each error kept with probability 0.67</td><td>Checking step before bagging</td></tr>
+<tr><td>Food cost</td><td>× 0.98</td><td>Waste tracking and stock par levels</td></tr>
+<tr><td>KPI formulas</td><td>Unchanged</td><td>Fair before and after comparison</td></tr></table></div>
+</div></section>
+
+<section id="dashboard"><div class="wrap reveal">
+<div class="eyebrow">Dashboard and data analysis</div>
+<h2>What the dashboard reveals</h2>
+<p class="sub">Filters for brand, channel, shift and date range re-compute every card and chart from the same cleaned table, so figures always agree.</p>
+<figure class="fig"><img src="assets/dash1.jpg" alt="Dashboard overview with KPI cards and brand charts" loading="lazy"><figcaption>Fig. 2. Overview: revenue, margin, error rate, prep time, margin and prep by brand, best and lowest-margin items.</figcaption></figure>
+<div class="btns" style="margin:20px 0 10px"><a class="btn dk" href="https://hemavamsireddy02.github.io/ghost-kitchen-dashboard/" target="_blank" rel="noopener">Open the live dashboard</a></div>
+<h3 style="margin-top:44px">Insight 1 · Brands and channels earn very different margins</h3>
+<div class="grid g2" style="margin-top:14px">
+<div class="card"><div class="tag">Profit margin by brand</div><div class="bars">
+<div class="bar"><span>Bowl Barn</span><div class="t"><i style="--w:53.5%"></i></div><b>53.5%</b></div>
+<div class="bar"><span>Super Galactic</span><div class="t"><i style="--w:52.5%"></i></div><b>52.5%</b></div>
+<div class="bar"><span>Wing Theory</span><div class="t"><i class="cu" style="--w:47.8%"></i></div><b>47.8%</b></div></div>
+<p>Wing Theory is also the slowest brand at 17.3 min against 12.3 for Bowl Barn.</p></div>
+<div class="card"><div class="tag">Order error rate by channel</div><div class="bars">
+<div class="bar"><span>Platform A</span><div class="t"><i style="--w:47%"></i></div><b>4.7%</b></div>
+<div class="bar"><span>Notebook</span><div class="t"><i style="--w:66%"></i></div><b>6.6%</b></div>
+<div class="bar"><span>Platform B</span><div class="t"><i class="cu" style="--w:72%"></i></div><b>7.2%</b></div></div>
+<p>Platform B has the better margin (54.1% vs 44.6%) but the worst accuracy.</p></div></div>
+<h3 style="margin-top:44px">Insight 2 · Rush hours, slow prep and missing items drive the problems</h3>
+<div class="split rev" style="margin-top:14px">
+<div class="grid">
+<div class="card"><div class="tag">Prep time rises with open orders</div><div class="bars">
+<div class="bar"><span>0 open</span><div class="t"><i style="--w:79%"></i></div><b>14.7</b></div>
+<div class="bar"><span>3 open</span><div class="t"><i style="--w:83%"></i></div><b>15.5</b></div>
+<div class="bar"><span>5 open</span><div class="t"><i class="cu" style="--w:100%"></i></div><b>18.6</b></div></div></div>
+<div class="card"><div class="tag">Rating falls as prep slows</div><div class="bars">
+<div class="bar"><span>≤ 12 min</span><div class="t"><i style="--w:85%"></i></div><b>4.25</b></div>
+<div class="bar"><span>16–20 min</span><div class="t"><i style="--w:82.6%"></i></div><b>4.13</b></div>
+<div class="bar"><span>&gt; 20 min</span><div class="t"><i class="cu" style="--w:80%"></i></div><b>4.00</b></div></div></div></div>
+<figure class="fig"><img src="assets/dash2.jpg" alt="Orders by hour, prep time against rating, error types" loading="lazy"><figcaption>Fig. 3. Operations view: orders by hour, prep time against rating, error types.</figcaption></figure></div>
+<ul class="chk" style="margin-top:26px">
+<li><b>Peaks:</b> 12 p.m., 6 p.m. and 7 p.m. carry 37.2% of orders; Dinner is the busiest shift (992 orders).</li>
+<li><b>Errors:</b> Missing Item (31%) and Wrong Item (22%) make up 53% of the 121 errors, so a checking step can catch them.</li>
+<li><b>Margin leakers:</b> 20-Piece Party Pack 41.9%, 12-Piece Wings 42.6%, Salmon Poke Bowl 44.1%, 6-Piece Wings 44.3%.</li>
+</ul>
+<div class="note">These are correlations in partial data, not proof of cause. Notebook orders have no prep or rating data.</div>
+</div></section>
+
+<section id="solution" class="dk"><div class="wrap reveal">
+<div class="eyebrow">Proposed solution</div>
+<h2>One ordering app with a live merchant dashboard</h2>
+<p class="sub">Using enterprise architecture we compared a reporting-only dashboard with an ordering app. We chose the app because reporting alone leaves fragmented orders, missing kitchen workflow and commissions untouched.</p>
+<div class="grid g3">
+<div class="card"><div class="tag">Customer</div><h3>Direct ordering</h3><p>Browse three brands with photos, pay by card or cash, track the order. No platform commission.</p></div>
+<div class="card"><div class="tag">Kitchen</div><h3>Order lifecycle</h3><p>New → preparing → checking → ready → picked up. The checking stage targets Missing and Wrong Item errors; low-stock alerts at par levels.</p></div>
+<div class="card"><div class="tag">Owner</div><h3>Live KPIs</h3><p>Margin, error rate and prep time, brand tables, staffing and feedback, using the same formulas as the analysis dashboard.</p></div>
+</div>
+<h3 style="margin-top:46px">Enterprise architecture</h3>
+<figure class="fig" style="margin-top:14px"><img src="assets/ea.jpg" alt="Target enterprise architecture diagram" loading="lazy"><figcaption>Fig. 4. Target architecture across Strategy, Business, Application, Data, Technology and Security layers. All tools are free: Figma, HTML/JavaScript, Python (pandas), CSV/Excel, GitHub Pages.</figcaption></figure>
+<h3 style="margin-top:46px">KPIs</h3>
+<div class="tscroll" style="margin-top:12px"><table><tr><th>KPI</th><th>Baseline</th><th>Charter target</th><th>How we measure</th></tr>
+<tr><td>Profit margin</td><td>51.0%</td><td>Owner can name the least-profitable brand and item</td><td>Profit ÷ revenue, by brand and item</td></tr>
+<tr><td>Order error rate</td><td>5.7%</td><td>Cut Missing Item errors within one quarter</td><td>Orders with an error ÷ all orders</td></tr>
+<tr><td>Average prep time</td><td>14.8 min</td><td>Slowest brand down 2+ min</td><td>Mean minutes to ready, orders with a value</td></tr>
+<tr><td>Dashboard adoption</td><td>Not in use</td><td>100% of new orders tagged by channel and brand</td><td>Share of orders with channel and brand</td></tr></table></div>
+<h3 style="margin-top:46px">Roadmap (project charter, 8 weeks)</h3>
+<div class="tl">
+<div><b>Week 1</b>Charter approval</div>
+<div><b>Weeks 2–3</b>Data source access and mapping</div>
+<div><b>Weeks 4–5</b>Consolidated dataset and KPI logic</div>
+<div><b>Week 6</b>Dashboard prototype review</div>
+<div><b>Week 7</b>Pilot feedback and refinement</div>
+<div><b>Week 8</b>Final handoff and training</div>
+</div>
+<h3 style="margin-top:46px">Responsibility matrix</h3>
+<figure class="fig" style="margin-top:14px"><img src="assets/matrix.jpg" alt="Responsibility matrix for the four team members" loading="lazy"><figcaption>Fig. 5. Latest responsibility matrix. The project charter is in the <a href="#appendix" style="color:#e2a064">appendix downloads</a>.</figcaption></figure>
+</div></section>
+
+<section id="app"><div class="wrap reveal">
+<div class="eyebrow">Solution app</div>
+<h2>Try the working prototype</h2>
+<p class="sub">Open it in two tabs: place an order as a customer, watch it chime into the kitchen view, move it through preparing and checking, then open the Owner tab to see the KPIs update. The prototype uses browser storage, so each visitor has their own demo data.</p>
+<div class="btns" style="margin-bottom:18px"><a class="btn pri" href="https://hemavamsireddy02.github.io/ghost-kitchen-app/#/home" target="_blank" rel="noopener">Open the app in a new tab</a></div>
+<div class="frame"><div class="bar2"><span>ghost-kitchen-app · live prototype</span><span>Customer · Kitchen · Owner</span></div>
+<div class="ph" id="appph"><p style="margin:0;max-width:420px">Load the embedded app here, or open it in its own tab for the best experience.</p><button class="btn dk" id="loadapp" style="cursor:pointer">Load embedded app</button></div></div>
+<h3 style="margin-top:46px">How it works</h3>
+<div class="grid g4" style="margin-top:14px">
+<figure class="fig"><img src="assets/menu.jpg" alt="Customer menu" loading="lazy"><figcaption>1. Customer browses brands and menu photos.</figcaption></figure>
+<figure class="fig"><img src="assets/checkout.jpg" alt="Checkout with card or cash" loading="lazy"><figcaption>2. Pays by card or cash and places the order.</figcaption></figure>
+<figure class="fig"><img src="assets/kitchen.jpg" alt="Kitchen queue with checking stage" loading="lazy"><figcaption>3. Kitchen prepares, then checks the order against the ticket.</figcaption></figure>
+<figure class="fig"><img src="assets/owner.jpg" alt="Owner dashboard KPIs" loading="lazy"><figcaption>4. Owner sees live KPIs from the same records.</figcaption></figure>
+</div>
+<div class="note">If an order does not match the ticket in the checking stage, the kitchen can log the issue or send the order back to preparing.</div>
+</div></section>
+
+<section id="results" class="alt"><div class="wrap reveal">
+<div class="eyebrow">Benefits of the solution</div>
+<h2>If the changes work, errors fall by a third and prep by a fifth</h2>
+<p class="sub">Dataset 2 simulates the next six weeks after the changes, using identical KPI formulas. It is a projection to be validated by a pilot, not a measured result.</p>
+<div class="split">
+<div class="card">
+<div class="tag">Before (Dataset 1) vs after (Dataset 2)</div>
+<div class="bars" style="gap:22px">
+<div><b>Order error rate</b><div class="bar" style="margin-top:6px"><span>Before</span><div class="t"><i style="--w:100%"></i></div><b>5.7%</b></div><div class="bar" style="margin-top:6px"><span>After</span><div class="t"><i class="cu" style="--w:65%"></i></div><b>3.7%</b></div></div>
+<div><b>Average prep time</b><div class="bar" style="margin-top:6px"><span>Before</span><div class="t"><i style="--w:100%"></i></div><b>14.8</b></div><div class="bar" style="margin-top:6px"><span>After</span><div class="t"><i class="cu" style="--w:79%"></i></div><b>11.7</b></div></div>
+<div><b>Profit margin</b><div class="bar" style="margin-top:6px"><span>Before</span><div class="t"><i style="--w:51%"></i></div><b>51.0%</b></div><div class="bar" style="margin-top:6px"><span>After</span><div class="t"><i class="cu" style="--w:51.5%"></i></div><b>51.5%</b></div></div>
+</div></div>
+<div class="grid">
+<div class="card"><div class="big cu">−34.9%</div><p>order errors, 5.7% to 3.7%, because the checking step catches about a third of errors</p></div>
+<div class="card"><div class="big cu">−20.7%</div><p>prep time, 14.8 to 11.7 minutes, through pre-prep before peaks and caps on open orders</p></div>
+<div class="card"><div class="big">+0.5 pts</div><p>margin, 51.0% to 51.5%; revenue stays flat (−1.1%), so we do not claim growth</p></div>
+</div></div>
+<figure class="fig" style="margin-top:28px;max-width:520px"><img src="assets/compare.jpg" alt="Four panel before and after chart" loading="lazy"><figcaption>Fig. 6. Comparison dashboard: Dataset 1 (navy) vs Dataset 2 (copper).</figcaption></figure>
+<h3 style="margin-top:40px">Potential improvements</h3>
+<ul class="chk">
+<li>Replace browser storage with a hosted database and real authentication.</li>
+<li>Automate ingestion from Platform A exports and capture Platform B orders on a schedule.</li>
+<li>Record prep time and rating for notebook orders to close the data blind spot.</li>
+<li>Forecast the three peak hours to schedule prep and staff; add a menu-engineering view.</li>
+</ul>
+<h3 style="margin-top:34px">Outcomes and next steps</h3>
+<p>We turned three disconnected sources into one dataset, a live KPI dashboard and a role-based ordering prototype, and quantified three hidden problems. Next: pilot the checking step for two weeks on real orders, start collecting prep time and rating for notebook orders, move the prototype to a hosted back end, and review wing pricing with the owner.</p>
+</div></section>
+
+<section id="ethics"><div class="wrap reveal">
+<div class="eyebrow">Ethical and social considerations</div>
+<h2>Responsible use of the data</h2>
+<div class="grid g2" style="margin-top:20px">
+<div class="card"><h3>Privacy</h3><p>Our dataset is de-identified. The prototype stores only an order record and optional rating. In production we would limit retention, encrypt data and separate payment data.</p></div>
+<div class="card"><h3>Fairness and transparency</h3><p>Moving demand to a direct channel can lift margin but must not hide fees or use deceptive prompts. Formulas are documented so the owner can audit every number.</p></div>
+<div class="card"><h3>Bias and data gaps</h3><p>Notebook orders have no prep or rating data, and only 503 orders carry a rating. Speed and satisfaction results are correlations, not causes.</p></div>
+<div class="card"><h3>Labor, synthetic data and AI</h3><p>Prep-time metrics should find bottlenecks, not discipline individuals. Dataset 2 is simulated and labelled as such. The team used Claude as an assistant for drafting, coding and checking and reviewed the outputs.</p></div>
+</div></div></section>
+
+<section id="lessons" class="alt"><div class="wrap reveal">
+<div class="eyebrow">Lessons learned and team reflection</div>
+<h2>What we took away</h2>
+<div class="grid g3" style="margin-top:20px">
+<div class="card"><div class="tag">Technical</div><p>Data preparation decides what a dashboard can say. Blank notebook fields misled our first averages until we excluded them and showed sample sizes. Defining each formula once kept every view consistent, and the simulation forced us to state every assumption.</p></div>
+<div class="card"><div class="tag">Strategy</div><p>We began with a reporting dashboard and, after drawing the architecture, switched to an ordering app with a live dashboard. Reviewer comments then shaped the prototype: a checking stage, simpler error types, card or cash payment and real food photos.</p></div>
+<div class="card"><div class="tag">Teamwork</div><p>The responsibility matrix split work by strength, which made handoffs clear. We would agree on the data schema before building visuals, test with a real kitchen user and keep one shared backlog from week one.</p></div>
+</div></div></section>
+
+<section id="appendix"><div class="wrap reveal">
+<div class="eyebrow">Appendix</div>
+<h2>Documents, data and references</h2>
+<div class="grid g2" style="margin-top:20px">
+<a class="dl" href="downloads/Ghost_Kitchen_MRP_Case_Study_Team5.pdf"><div><b>Written case study</b><br><span>7-page report with appendices</span></div><span>PDF</span></a>
+<a class="dl" href="downloads/Ghost_Kitchen_Project_Charter.docx"><div><b>Project charter</b><br><span>Scope, milestones, risks, KPIs</span></div><span>DOCX</span></a>
+<a class="dl" href="downloads/Ghost_Kitchen_Responsibility_Matrix_Team5.xlsx"><div><b>Responsibility matrix</b><br><span>Latest version</span></div><span>XLSX</span></a>
+<a class="dl" href="downloads/ghost_kitchen_clean.csv"><div><b>Dataset 1, cleaned</b><br><span>5,790 order lines · 28 columns</span></div><span>CSV</span></a>
+<a class="dl" href="downloads/ghost_kitchen_dataset2_simulated.csv"><div><b>Dataset 2, simulated</b><br><span>Same schema, projected after changes</span></div><span>CSV</span></a>
+<a class="dl" href="downloads/Ghost_Kitchen_Simulation_Dataset2_Team5.xlsx"><div><b>Simulation workbook</b><br><span>Rules, KPI comparison with formulas</span></div><span>XLSX</span></a>
+<a class="dl" href="downloads/Ghost_Kitchen_Simulation_Argument_Team5.docx"><div><b>Simulation argument</b><br><span>Method and AI-use statement</span></div><span>DOCX</span></a>
+<a class="dl" href="https://hemavamsireddy02.github.io/ghost-kitchen-dashboard/" target="_blank" rel="noopener"><div><b>Live analysis dashboard</b><br><span>Filters, KPIs, charts</span></div><span>Link</span></a>
+</div>
+<h3 style="margin-top:44px">References</h3>
+<div class="refs" style="margin-top:10px">
+<p>Champions 12.3. (2019). <i>The business case for reducing food loss and waste: Restaurants</i>. World Resources Institute. <a href="https://champions123.org/the-business-case-for-reducing-food-loss-and-waste-restaurants/" target="_blank" rel="noopener">champions123.org</a></p>
+<p>DoorDash. (n.d.). <i>Merchant pricing plans</i>. <a href="https://merchants.doordash.com/en-us/products/pricing" target="_blank" rel="noopener">merchants.doordash.com</a></p>
+<p>Intouch Insight. (2025). <i>Third-party delivery study 2025</i>. <a href="https://go.intouchinsight.com/hubfs/website/intouch-insight/resources/reports/third-party-delivery/third-party-delivery-report-2025.pdf" target="_blank" rel="noopener">Report PDF</a></p>
+<p>Littman, J. (2025a, January 30). Most customers prefer ordering delivery directly from restaurants. <i>Restaurant Dive</i>. <a href="https://www.restaurantdive.com/news/majority-customers-prefer-ordering-delivery-direct-restaurant-ncr-voyix/738397/" target="_blank" rel="noopener">restaurantdive.com</a></p>
+<p>Littman, J. (2025b, July 31). Wingstop’s smart kitchen system cuts ticket time nearly in half. <i>Restaurant Dive</i>. <a href="https://www.restaurantdive.com/news/wingstop-smart-kitchen-installed-1000-restaurants-improved-operations/756375/" target="_blank" rel="noopener">restaurantdive.com</a></p>
+<p>National Restaurant Association. (2025). <i>Off-premises report</i>. <a href="https://www.ncrla.org/wp-content/uploads/2025/08/Restaurant-OffPremises-Report.pdf" target="_blank" rel="noopener">Report PDF</a></p>
+</div></div></section>
+
+<footer><div class="wrap">Team 5 · IS 5960 Master’s Research Project · Saint Louis University · Hema Vamsinath Reddy Annapureddy, Laxmi Nandan Varma Dandu, Datta Ganesh Kolli, Ganesh Sandeep Palla<br>Dataset 2 and all projected improvements are simulated.</div></footer>
+
+<div id="lb"><img alt=""></div>
+<script>
+(function(){
+var secs=[].slice.call(document.querySelectorAll('header[id],section[id]'));
+var links={};[].forEach.call(document.querySelectorAll('#links a'),function(a){links[a.getAttribute('href').slice(1)]=a});
+function spy(){var y=window.scrollY+120,cur='home';secs.forEach(function(s){if(s.offsetTop<=y)cur=s.id==='summary'?'home':s.id});
+for(var k in links)links[k].classList.toggle('on',k===cur)}
+window.addEventListener('scroll',spy,{passive:true});spy();
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08}):null;
+[].forEach.call(document.querySelectorAll('.reveal'),function(el){io?io.observe(el):el.classList.add('in')});
+var lb=document.getElementById('lb'),li=lb.querySelector('img');
+[].forEach.call(document.querySelectorAll('.fig img'),function(im){im.addEventListener('click',function(){li.src=im.src;li.alt=im.alt;lb.classList.add('on')})});
+lb.addEventListener('click',function(){lb.classList.remove('on')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
+document.getElementById('loadapp').addEventListener('click',function(){var p=document.getElementById('appph');var f=document.createElement('iframe');f.src='https://hemavamsireddy02.github.io/ghost-kitchen-app/#/home';f.title='Ghost Kitchen app';f.loading='lazy';p.replaceWith(f)});
+})();
+</script>
+</body>
+</html>
